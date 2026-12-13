@@ -85,7 +85,7 @@ const q = encodeURIComponent(term);
 const candidates = [];
 
 try {
-const resp = await fetchWithTimeout(``${base}/search/${q}, {
+const resp = await fetchWithTimeout(`${base}/search/${q}`, {
 headers: {
 "User-Agent": "Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
 "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.8"
