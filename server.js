@@ -193,7 +193,7 @@ _score: Math.max(item.score || 0, scoreMatch(item.title, item.year, queryTitle, 
 const seen = new Set();
 return all
 .filter((item) => {
-const key = ``${normText(item.title)}|${item.watch_url || item.poster || ""};
+const key = `${normText(item.title)}|${item.watch_url || item.poster || ""}`;
 if (seen.has(key)) return false;
 seen.add(key);
 return true;
