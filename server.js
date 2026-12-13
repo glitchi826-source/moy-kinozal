@@ -141,7 +141,7 @@ async function searchFallbackCatalog(term, queryYear) {
 const results = [];
 try {
 const resp = await fetchWithTimeout(
-https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=movie&limit=8); if (resp.ok) { const data = await resp.json(); for (const item of data.results || []) { const title = item.trackName || item.collectionName || ""; if (!title) continue; const year = item.releaseDate ? String(item.releaseDate).slice(0, 4) : ""; const poster = (item.artworkUrl100 || "") .replace(/^http:\/\//i, "https://") .replace(/\/\d+x\d+bb\.jpg$/i, "/600x900bb.jpg");
+`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=movie&limit=8); if (resp.ok) { const data = await resp.json(); for (const item of data.results || []) { const title = item.trackName || item.collectionName || ""; if (!title) continue; const year = item.releaseDate ? String(item.releaseDate).slice(0, 4) : ""; const poster = (item.artworkUrl100 || "") .replace(/^http:\/\//i, "https://") .replace(/\/\d+x\d+bb\.jpg$/i, "/600x900bb.jpg");
 results.push({
 title,
 year,
