@@ -80,12 +80,12 @@ clearTimeout(timer);
 }
 
 async function searchFilmixSingleTerm(term, queryYear, filmixBase) {
-const base = (filmixBase || "https://filmix.gg").replace(/\/+$/, "");
+const base = (filmixBase || "https://filmix.gg").replace(//+$`/, "");
 const q = encodeURIComponent(term);
 const candidates = [];
 
 try {
-const resp = await fetchWithTimeout(`${base}/search/${q}`, {
+const resp = await fetchWithTimeout(``${base}/search/${q}, {
 headers: {
 "User-Agent": "Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
 "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.8"
@@ -94,19 +94,19 @@ headers: {
 if (!resp.ok) return candidates;
 const html = await resp.text();
 
-const blocks = html.match(/<article[^>]*>[\s\S]*?<\/article>/gi) || [];
+const blocks = html.match(/<article[^>]>[\s\S]?</article>/gi) || [];
 for (const block of blocks) {
 const linkMatch =
-block.match(/href="(https?:\/\/[^"]+?.html)"/i) ||
-block.match(/href="(\/[^"]+?.html)"/i);
+block.match(/href="(https?://[^"]+?.html)"/i) ||
+block.match(/href="(/[^"]+?.html)"/i);
 if (!linkMatch) continue;
 
 let href = linkMatch[1];
-if (href.startsWith("/")) href = `${base}${href}`;
+if (href.startsWith("/")) href = ``${base}${href};
 
 const titleMatch =
-block.match(/itemprop="name"[^>]>([^<]+)<//i) ||
-block.match(/class="[^*]*name[^*"]*"[^*"]>\s*<a[^>]*>([^<]+)<\/a>/i) ||
+block.match(/itemprop="name"[^>]>([^<]+)</[^>]+>/i) ||
+block.match(/class="[^"]name[^"]"[^>]>\s*<a[^>]*>([^<]+)</a>/i) ||
 block.match(/title="([^"]+)"/i);
 
 const rawTitle = titleMatch ? titleMatch[1] : term;
@@ -121,7 +121,7 @@ const year = yearMatch ? yearMatch[1] : "";
 
 const imgMatch = block.match(/data-src="([^"]+)"/i) || block.match(/<img[^>]+src="([^"]+)"/i);
 let poster = imgMatch ? imgMatch[1] : "";
-if (poster && poster.startsWith("/")) poster = `${base}${poster}`;
+if (poster && poster.startsWith("/")) poster = ``${base}${poster};
 
 candidates.push({
 title,
@@ -141,7 +141,7 @@ async function searchFallbackCatalog(term, queryYear) {
 const results = [];
 try {
 const resp = await fetchWithTimeout(
-`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=movie&limit=8); if (resp.ok) { const data = await resp.json(); for (const item of data.results || []) { const title = item.trackName || item.collectionName || ""; if (!title) continue; const year = item.releaseDate ? String(item.releaseDate).slice(0, 4) : ""; const poster = (item.artworkUrl100 || "") .replace(/^http:\/\//i, "https://") .replace(/\/\d+x\d+bb\.jpg$/i, "/600x900bb.jpg");
+https://itunes.apple.com/search?term=${encodeURIComponent(term)}&media=movie&limit=8); if (resp.ok) { const data = await resp.json(); for (const item of data.results || []) { const title = item.trackName || item.collectionName || ""; if (!title) continue; const year = item.releaseDate ? String(item.releaseDate).slice(0, 4) : ""; const poster = (item.artworkUrl100 || "") .replace(/^http:\/\//i, "https://") .replace(/\/\d+x\d+bb\.jpg$/i, "/600x900bb.jpg");
 results.push({
 title,
 year,
@@ -260,5 +260,5 @@ res.end("Not found");
 });
 
 server.listen(PORT, () => {
-console.log(Мой Кинозал Server API запущен: http:\/localhost:${PORT}`);
+console.log(Мой Кинозал Server API запущен: http://localhost:${PORT});
 });
