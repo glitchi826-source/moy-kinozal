@@ -94,7 +94,7 @@ headers: {
 if (!resp.ok) return candidates;
 const html = await resp.text();
 
-const blocks = html.match(/<article[^>]>[\s\S]?</article>/gi) || [];
+const blocks = html.match(/<article[^>]*>[\s\S]*?<\/article>/gi) || [];
 for (const block of blocks) {
 const linkMatch =
 block.match(/href="(https?://[^"]+?.html)"/i) ||
