@@ -152,6 +152,9 @@ try {
         const poster = (item.artworkUrl100 || "")
           .replace(/^http:\/\//i, "https://")
           .replace(/\/\d+x\d+bb\.jpg$/i, "/600x900bb.jpg");
+        results.push({ title, year, poster, watch_url: "", description: item.shortDescription || "", kind: "Каталог", score: scoreMatch(title, year, term, queryYear) });
+      }
+    }
 
 } catch {}
 return results;
