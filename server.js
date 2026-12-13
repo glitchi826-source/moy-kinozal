@@ -118,10 +118,12 @@ const title = rawTitle
 
 const yearMatch = block.match(/\b(19\d{2}|20\d{2})\b/);
 const year = yearMatch ? yearMatch[1] : "";
-
-const imgMatch = block.match(/data-src="([^"]+)"/i) || block.match(/<img[^>]+src="([^"]+)"/i);
+    
+const imgMatch = block.match(/(?:data-src|data-original|data-lazy-src)="[^"]+)"/i) ||
 let poster = imgMatch ? imgMatch[1] : "";
-if (poster && poster.startsWith("/")) poster = `${base}${poster}`;
+if (poster.startsWith("//")) poster = `https:${poster}`;
+else if (poster.startsWith("/")) poster = `${base}${poster}`;
+
 
 candidates.push({
 title,
