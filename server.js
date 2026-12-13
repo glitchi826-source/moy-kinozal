@@ -98,7 +98,7 @@ const blocks = html.match(/<article[^>]*>[\s\S]*?<\/article>/gi) || [];
 for (const block of blocks) {
 const linkMatch =
 block.match(/href="(https?:\/\/[^"]+?.html)"/i) ||
-block.match(/href="(/[^"]+?.html)"/i);
+block.match(/href="(\/[^"]+?.html)"/i);
 if (!linkMatch) continue;
 
 let href = linkMatch[1];
