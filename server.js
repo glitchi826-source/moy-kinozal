@@ -121,7 +121,7 @@ const year = yearMatch ? yearMatch[1] : "";
 
 const imgMatch = block.match(/data-src="([^"]+)"/i) || block.match(/<img[^>]+src="([^"]+)"/i);
 let poster = imgMatch ? imgMatch[1] : "";
-if (poster && poster.startsWith("/")) poster = ``${base}${poster};
+if (poster && poster.startsWith("/")) poster = `${base}${poster}`;
 
 candidates.push({
 title,
