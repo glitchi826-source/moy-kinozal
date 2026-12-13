@@ -263,5 +263,5 @@ res.end("Not found");
 });
 
 server.listen(PORT, () => {
-console.log(Мой Кинозал Server API запущен: http://localhost:${PORT});
+console.log(`Мой Кинозал Server API запущен: http://localhost:${PORT}`);
 });
