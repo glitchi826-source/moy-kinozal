@@ -105,7 +105,7 @@ let href = linkMatch[1];
 if (href.startsWith("/")) href = `${base}${href}`;
 
 const titleMatch =
-block.match(/itemprop="name"[^>]*>([^<]+)<\/i) ||
+block.match(/itemprop="name"[^>]*>([^<]+)<\//i) ||
 block.match(/class="[^"]*name[^"]*"[^>]>\s*<a[^>]*>([^<]+)<\/a>/i) ||
 block.match(/title="([^"]+)"/i);
 
