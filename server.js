@@ -80,7 +80,7 @@ clearTimeout(timer);
 }
 
 async function searchFilmixSingleTerm(term, queryYear, filmixBase) {
-const base = (filmixBase || "https://filmix.gg").replace(\/\+$/, "");
+const base = (filmixBase || "https://filmix.gg").replace(/\/+$/, "");
 const q = encodeURIComponent(term);
 const candidates = [];
 
