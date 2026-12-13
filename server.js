@@ -80,12 +80,12 @@ clearTimeout(timer);
 }
 
 async function searchFilmixSingleTerm(term, queryYear, filmixBase) {
-const base = (filmixBase || "https://filmix.gg").replace(/\/+$/, "");
+const base = (filmixBase || "https://filmix.gg").replace(//+$`/, "");
 const q = encodeURIComponent(term);
 const candidates = [];
 
 try {
-const resp = await fetchWithTimeout(`${base}/search/${q}`, {
+const resp = await fetchWithTimeout(``${base}/search/${q}, {
 headers: {
 "User-Agent": "Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
 "Accept-Language": "ru-RU,ru;q=0.9,en;q=0.8"
@@ -94,19 +94,19 @@ headers: {
 if (!resp.ok) return candidates;
 const html = await resp.text();
 
-const blocks = html.match(/<article[^>]*>[\s\S]*?<\/article>/gi) || [];
+const blocks = html.match(/<article[^>]>[\s\S]?</article>/gi) || [];
 for (const block of blocks) {
 const linkMatch =
-block.match(/href="(https?:\/\/[^"]+?.html)"/i) ||
-block.match(/href="(\/[^"]+?.html)"/i);
+block.match(/href="(https?://[^"]+?.html)"/i) ||
+block.match(/href="(/[^"]+?.html)"/i);
 if (!linkMatch) continue;
 
 let href = linkMatch[1];
-if (href.startsWith("/")) href = `${base}${href}`;
+if (href.startsWith("/")) href = ``${base}${href};
 
 const titleMatch =
-block.match(/itemprop="name"[^>]*>([^<]+)<\//i) ||
-block.match(/class="[^"]*name[^"]*"[^>]>\s*<a[^>]*>([^<]+)<\/a>/i) ||
+block.match(/itemprop="name"[^>]>([^<]+)<//i) ||
+block.match(/class="[^"]name[^"]"[^>]>\s*<a[^>]*>([^<]+)</a>/i) ||
 block.match(/title="([^"]+)"/i);
 
 const rawTitle = titleMatch ? titleMatch[1] : term;
@@ -132,7 +132,7 @@ kind: "Filmix",
 score: scoreMatch(title, year, term, queryYear)
 });
 }
-} catch () {}
+} catch {}
 
 return candidates;
 }
@@ -153,7 +153,7 @@ score: scoreMatch(title, year, term, queryYear)
 });
 }
 }
-} catch () {}
+} catch {}
 return results;
 }
 
@@ -168,7 +168,7 @@ const found = await searchFilmixSingleTerm(term, queryYear, filmixBase);
 for (const item of found) {
 all.push({
 ...item,
-_score: Math.max(item._score, scoreMatch(item.title, item.year, queryTitle, queryYear))
+_score: Math.max(item.score || 0, scoreMatch(item.title, item.year, queryTitle, queryYear))
 });
 }
 if (all.some((x) => x._score >= 80)) break;
@@ -181,7 +181,7 @@ const fallback = await searchFallbackCatalog(term, queryYear);
 for (const item of fallback) {
 all.push({
 ...item,
-_score: Math.max(item._score, scoreMatch(item.title, item.year, queryTitle, queryYear))
+_score: Math.max(item.score || 0, scoreMatch(item.title, item.year, queryTitle, queryYear))
 });
 }
 }
@@ -190,7 +190,7 @@ _score: Math.max(item._score, scoreMatch(item.title, item.year, queryTitle, quer
 const seen = new Set();
 return all
 .filter((item) => {
-const key = `${normText(item.title)}|${item.watch_url || item.poster || ""}`;
+const key = ``${normText(item.title)}|${item.watch_url || item.poster || ""};
 if (seen.has(key)) return false;
 seen.add(key);
 return true;
@@ -260,5 +260,5 @@ res.end("Not found");
 });
 
 server.listen(PORT, () => {
-console.log(Мой Кинозал Server API запущен: http://localhost:${PORT}`);
+console.log(Мой Кинозал Server API запущен: http://localhost:${PORT});
 });
