@@ -102,7 +102,7 @@ block.match(/href="(\/[^"]+?.html)"/i);
 if (!linkMatch) continue;
 
 let href = linkMatch[1];
-if (href.startsWith("/")) href = ``${base}${href};
+if (href.startsWith("/")) href = `${base}${href}`;
 
 const titleMatch =
 block.match(/itemprop="name"[^>]>([^<]+)<//i) ||
